@@ -27,7 +27,6 @@ function ShortenLink() {
 
       if (response.data) {
         addLink({
-          id: crypto.randomUUID(),
           original: url,
           short: response.data,
           copied: false,
