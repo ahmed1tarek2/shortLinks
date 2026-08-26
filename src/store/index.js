@@ -10,21 +10,25 @@ export const useStore = create(
 
       addLink: (link) =>
         set((state) => {
-          const exist = state.links.find((item) => item === link);
+          const exist = state.links.find(
+            (item) => item.original === link.original,
+          );
+
           if (exist) {
             return {
               links: state.links.map((item) =>
-                item === link ? { ...item, ...link } : item,
+                item.original === link.original ? { ...item, ...link } : item,
               ),
             };
           }
+
           return { links: [link, ...state.links] };
         }),
 
-      toggleCopied: (link) =>
+      toggleCopied: (original) =>
         set((state) => ({
           links: state.links.map((item) =>
-            item === link
+            item.original === original
               ? { ...item, copied: true }
               : { ...item, copied: false },
           ),

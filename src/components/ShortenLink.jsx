@@ -3,15 +3,21 @@ import React, { useState } from "react";
 import { AxiosInstance } from "../api";
 import { useStore } from "../store";
 
-
 function ShortenLink() {
   const [url, setUrl] = useState("");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const { links, addLink, toggleCopied,clearLinks } = useStore();
+  const { links, addLink, toggleCopied, clearLinks } = useStore();
 
   const handleShorten = async () => {
+    
+    const validat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!validat.test(url)) {
+      setError("Invalid URL address");
+      return;
+    }
+
     if (!url) {
       setError("Please add a link");
       return;
