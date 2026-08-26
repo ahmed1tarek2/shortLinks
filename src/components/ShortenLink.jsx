@@ -11,15 +11,15 @@ function ShortenLink() {
   const { links, addLink, toggleCopied, clearLinks } = useStore();
 
   const handleShorten = async () => {
-    
-    const validat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!validat.test(url)) {
-      setError("Invalid URL address");
+    if (!url) {
+      setError("Please add a link");
       return;
     }
 
-    if (!url) {
-      setError("Please add a link");
+    const validat = /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(url);
+
+    if (!validat) {
+      setError("Invalid URL address");
       return;
     }
 
