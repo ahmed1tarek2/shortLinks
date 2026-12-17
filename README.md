@@ -1,16 +1,36 @@
-# React + Vite
+# Shortly: URL shortener UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A URL shortener front end built for the Frontend Mentor "Shortly" challenge. The interface validates a URL, lets you copy a returned short link, and keeps link history. Shortening requires a working API endpoint.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React · Vite · Chakra UI · Zustand · Axios · React Router
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- URL validation before sending, with inline error messages
+- Loading state on the shorten button
+- Copy-to-clipboard per link, with a copied state
+- Link list kept in a Zustand store so it survives navigation
+- Responsive header with a mobile menu
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Note
+
+The client posts to `/shorten-api` (see `src/api/index.js`). That route has to be provided by a shortening API or a rewrite in `vercel.json`; without one, the UI works but shortening returns an error.
+
+## Structure
+
+```
+src/
+  api/         axios instance
+  components/  shorten form, statistics, boost, footer, navbar
+  pages/       home
+  store/       zustand store
+```
